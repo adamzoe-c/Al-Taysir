@@ -133,6 +133,9 @@ footer .made img{height:15px}
 .lang img{width:21px}
 .midlogo{width:min(180px,50%);margin:0 auto 44px}
 footer .ctitle{color:var(--soft);font-weight:700;font-size:1.15rem;margin-top:8px}
+.row>div{background:none}.row>div video{width:100%;border-radius:14px}
+.cap{margin:8px 0 0;padding:10px 14px;text-align:start}
+.cap p{white-space:pre-line;text-align:start;max-height:300px;overflow-y:auto;font-size:.95rem;margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -146,7 +149,7 @@ footer .ctitle{color:var(--soft);font-weight:700;font-size:1.15rem;margin-top:8p
 <div class="all vids" id="videos"></div>
 <p class="empty ar" id="none" lang="ar" dir="rtl" hidden>لا توجد وسائط بعد.</p><p class="empty en" id="none-en" lang="en" dir="ltr" hidden>No media yet.</p>
 </div></section></main>
-<script>
+<script src="captions.js"></script><script>
 (function(){
 var tryImg=function(src){return new Promise(function(r){var i=new Image();i.onload=function(){r(src)};i.onerror=function(){r(null)};i.src=src})};
 var tryVid=function(src){return new Promise(function(r){var v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=function(){r(src)};v.onerror=function(){r(null)};v.src=src})};
@@ -160,7 +163,7 @@ async function scan(box,names,probe,make){
   return count;
 }
 function img(src){var i=document.createElement('img');i.src=src;i.alt='';i.loading='lazy';return i}
-function vid(src){var v=document.createElement('video');v.src=src;v.controls=true;v.playsInline=true;v.preload='metadata';return v}
+function vid(src){var v=document.createElement('video');v.src=src;v.controls=true;v.playsInline=true;v.preload='metadata';return withCaption(v)}
 Promise.all([
  scan(document.getElementById('photos'),function(n){return [n+'.jpg',n+'.jpeg',n+'.png',n+'.webp']},tryImg,img),
  scan(document.getElementById('videos'),function(n){return ['V'+n+'.mp4','v'+n+'.mp4','V'+n+'.webm']},tryVid,vid)
