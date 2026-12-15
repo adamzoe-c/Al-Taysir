@@ -65,7 +65,7 @@ function withCaption(v) {
   box.appendChild(v);
   if (c) {
     var d = document.createElement('details');
-    d.className = 'cap'; d.open = true;
+    d.className = 'cap';
     d.innerHTML = '<summary><span class="ar">وصف الفيديو</span><span class="en">Video description</span></summary>';
     ['ar', 'en'].forEach(function (l) {
       var p = document.createElement('p');
