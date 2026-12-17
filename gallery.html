@@ -158,7 +158,7 @@ var PHOTOS=5,VIDEOS=10,P=document.getElementById('photos'),V=document.getElement
 var IO=window.IntersectionObserver&&new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.preload='metadata';IO.unobserve(e.target)}})},{rootMargin:'150px'});
 function lazy(v){if(IO)IO.observe(v);else v.preload='metadata'}
 function img(src){var i=document.createElement('img');i.alt='';i.loading='lazy';i.onerror=function(){i.remove()};i.src=src;P.appendChild(i)}
-function vid(src){var v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='none';v.poster='logo.jpg?v=4';v.src=src;var box=withCaption(v);v.onerror=function(){box.remove()};V.appendChild(box)}
+function vid(src){var v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='none';v.poster='altayseer-poster.jpg';v.src=src;var box=withCaption(v);v.onerror=function(){box.remove()};V.appendChild(box)}
 for(var i=1;i<=PHOTOS;i++)img(i+'.jpg');
 for(var j=1;j<=VIDEOS;j++)if(j!=9)vid('V'+j+'.mp4');
 function more(n,make,add,ext,pre){var t=document.createElement(make),src=pre+n+ext;
